@@ -62,10 +62,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!Number.isFinite(savedSubtotal) ||
             savedSubtotal !== subtotal) {
+<<<<<<< HEAD
             summary.subtotal = Math.round(subtotal);
             summary.tax = Math.round(subtotal * 0.08);
             summary.deliveryFee = 0;
             summary.discount = 0;
+=======
+
+            summary.subtotal = subtotal.toFixed(2);
+            summary.tax = (subtotal * 0.08).toFixed(2);
+            summary.deliveryFee = "0.00";
+            summary.discount = "0.00";
+>>>>>>> df3ff85 (Order History)
         }
 
         const tax = Number(summary.tax) || 0;
@@ -77,7 +85,12 @@ document.addEventListener("DOMContentLoaded", function () {
         checkoutTotal.textContent = formatPrice(total);
 
         // Save Updated Summary
+<<<<<<< HEAD
         summary.total = Math.round(total);
+=======
+        summary.subtotal = subtotal.toFixed(2);
+        summary.total = total.toFixed(2);
+>>>>>>> df3ff85 (Order History)
 
         sessionStorage.setItem(
             "orderSummary",
@@ -86,19 +99,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Display Bill Details
         const billDetails = document.createElement("div");
+
         billDetails.innerHTML = `
             <div class="checkout-item">
                 <span>Subtotal</span>
                 <strong>${formatPrice(subtotal)}</strong>
             </div>
+
             <div class="checkout-item">
                 <span>Tax (8%)</span>
                 <strong>${formatPrice(tax)}</strong>
             </div>
+
             <div class="checkout-item">
                 <span>Delivery Charges</span>
                 <strong>${formatPrice(delivery)}</strong>
             </div>
+
             <div class="checkout-item">
                 <span>Discount</span>
                 <strong>-${formatPrice(discount)}</strong>
@@ -106,6 +123,30 @@ document.addEventListener("DOMContentLoaded", function () {
         `;
 
         checkoutItems.appendChild(billDetails);
+    }
+
+    // Generate Short and Unique Order ID
+    function generateOrderId(orders) {
+
+        let counter = Number(
+            localStorage.getItem("foodOrderCounter")
+        ) || 1000;
+
+        let orderId;
+
+        do {
+            counter++;
+            orderId = "FH" + counter;
+        } while (
+            orders.some(order => order.orderId === orderId)
+        );
+
+        localStorage.setItem(
+            "foodOrderCounter",
+            counter.toString()
+        );
+
+        return orderId;
     }
 
     // Place Order
@@ -133,13 +174,29 @@ document.addEventListener("DOMContentLoaded", function () {
             instructions: document.getElementById("deliveryInstructions").value.trim()
         };
 
-        const paymentMethod = document.querySelector(
+        // Payment Method
+        const selectedPayment = document.querySelector(
             'input[name="paymentMethod"]:checked'
-        ).value;
+        );
+
+        if (!selectedPayment) {
+            alert("Please select a payment method.");
+            return;
+        }
+
+        const paymentMethod = selectedPayment.value;
+
+        // Get Existing Orders
+        let orders = JSON.parse(
+            localStorage.getItem("foodOrders")
+        ) || [];
+
+        // Generate Short Order ID
+        const orderId = generateOrderId(orders);
 
         // Create Order
         const order = {
-            orderId: "FH" + Date.now(),
+            orderId: orderId,
             customer: customer,
             address: address,
             paymentMethod: paymentMethod,
@@ -149,9 +206,13 @@ document.addEventListener("DOMContentLoaded", function () {
             status: "Pending"
         };
 
+<<<<<<< HEAD
         // Save Order in LocalStorage (so Order History stays saved)
         let orders = JSON.parse(localStorage.getItem("foodOrders")) || [];
 
+=======
+        // Save Order in Local Storage
+>>>>>>> df3ff85 (Order History)
         orders.push(order);
 
         localStorage.setItem(
@@ -166,11 +227,13 @@ document.addEventListener("DOMContentLoaded", function () {
         localStorage.removeItem("orderSummary");
 
         alert(
-            "Congratulations! Your order has been placed successfully."
+            "Congratulations! Your order has been placed successfully.\n" +
+            "Your Order ID is: " + orderId
         );
 
         // Redirect to Order History
         window.location.href = "order-history.html";
+
     });
 
     // Initial Render

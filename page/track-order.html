@@ -3,32 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Track Order | Food Hub</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/profile.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Track Order | Flavor Hub</title>
+    <link rel="stylesheet" href="../css/tracking.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="home.html" class="brand"><i class="fas fa-fire-flame-curved"></i> FOOD<span>HUB</span></a>
-            <nav class="nav-links">
-                <a href="home.html">Home</a>
-                <a href="menu.html">Menu</a>
-                <a href="order-history.html">Orders</a>
-                <a href="profile.html"><i class="fas fa-user"></i></a>
-            </nav>
-        </div>
+
+    <header class="tracking-header">
+        <a href="home.html" class="brand">Flavor Hub</a>
+        <a href="order-history.html" class="back-link">Back to Order History</a>
     </header>
 
-    <main class="container" style="max-width: 850px;">
-        <div class="account-card">
-            <div id="trackingDetailsBox"></div>
-        </div>
+    <main class="tracking-container">
+        <section class="tracking-card">
+            <h1>Track Your Order</h1>
+            <p class="page-description">
+                Check the current status of your Flavor Hub order.
+            </p>
+
+            <div id="orderNotFound" class="message-box" hidden>
+                Order not found. Please open Track Order from your Order History.
+            </div>
+
+            <div id="trackingDetails" hidden>
+                <div class="order-info">
+                    <div>
+                        <span class="info-label">Order ID</span>
+                        <strong id="trackingOrderId"></strong>
+                    </div>
+
+                    <div>
+                        <span class="info-label">Order Date</span>
+                        <strong id="trackingOrderDate"></strong>
+                    </div>
+                </div>
+
+                <div class="status-section">
+                    <span class="info-label">Current Status</span>
+                    <h2 id="currentStatus">Pending</h2>
+                    <p id="statusMessage"></p>
+                </div>
+
+                <div class="tracking-progress">
+                    <div class="progress-step" data-status="Pending">
+                        <span class="step-circle">1</span>
+                        <span class="step-label">Order Placed</span>
+                    </div>
+
+                    <div class="progress-line"></div>
+
+                    <div class="progress-step" data-status="Preparing">
+                        <span class="step-circle">2</span>
+                        <span class="step-label">Preparing</span>
+                    </div>
+
+                    <div class="progress-line"></div>
+
+                    <div class="progress-step" data-status="On the Way">
+                        <span class="step-circle">3</span>
+                        <span class="step-label">On the Way</span>
+                    </div>
+
+                    <div class="progress-line"></div>
+
+                    <div class="progress-step" data-status="Delivered">
+                        <span class="step-circle">4</span>
+                        <span class="step-label">Delivered</span>
+                    </div>
+                </div>
+
+                <div class="tracking-items">
+                    <h3>Order Items</h3>
+                    <div id="trackingItems"></div>
+                </div>
+
+                <div class="tracking-total">
+                    <span>Order Total</span>
+                    <strong id="trackingTotal">Rs. 0</strong>
+                </div>
+            </div>
+
+            <a href="order-history.html" class="history-button">
+                Back to Order History
+            </a>
+        </section>
     </main>
 
-    <script src="../js/storage.js"></script>
-    <script src="../js/main.js"></script>
     <script src="../js/tracking.js"></script>
 </body>
 </html>

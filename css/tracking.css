@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: #0f1115;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.tracking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 7%;
+    background: #181b21;
+    border-bottom: 1px solid #2d323e;
+}
+
+.brand {
+    color: #ff5722;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: #ff5722;
+}
+
+.tracking-container {
+    width: min(900px, 92%);
+    margin: 40px auto;
+}
+
+.tracking-card {
+    background: #181b21;
+    border: 1px solid #2d323e;
+    border-radius: 14px;
+    padding: 32px;
+}
+
+.tracking-card h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.page-description {
+    color: #aeb4c0;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+.order-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 20px;
+    background: #22262f;
+    border-radius: 10px;
+}
+
+.order-info > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+
+.info-label {
+    color: #aeb4c0;
+    font-size: 13px;
+}
+
+.status-section {
+    margin-top: 28px;
+}
+
+.status-section h2 {
+    color: #ff5722;
+    font-size: 24px;
+    margin: 8px 0;
+}
+
+.status-section p {
+    color: #aeb4c0;
+    line-height: 1.5;
+}
+
+.tracking-progress {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin: 35px 0;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    color: #aeb4c0;
+    text-align: center;
+}
+
+.step-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 2px solid #454b58;
+    border-radius: 50%;
+    color: #aeb4c0;
+    font-weight: 700;
+}
+
+.progress-step.completed .step-circle {
+    background: #ff5722;
+    border-color: #ff5722;
+    color: #ffffff;
+}
+
+.progress-step.completed .step-label {
+    color: #ffffff;
+}
+
+.step-label {
+    font-size: 12px;
+}
+
+.progress-line {
+    flex: 1;
+    height: 3px;
+    margin: 18px 8px 0;
+    background: #454b58;
+}
+
+.progress-line.completed {
+    background: #ff5722;
+}
+
+.tracking-items {
+    border-top: 1px solid #2d323e;
+    padding-top: 24px;
+}
+
+.tracking-items h3 {
+    margin-bottom: 16px;
+}
+
+.tracking-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #2d323e;
+    color: #d9dce3;
+}
+
+.tracking-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.tracking-total strong {
+    color: #ff5722;
+}
+
+.message-box {
+    padding: 16px;
+    margin: 20px 0;
+    background: #22262f;
+    border: 1px solid #ff5722;
+    border-radius: 8px;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+.history-button {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 20px;
+    background: #ff5722;
+    color: #ffffff;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.history-button:hover {
+    background: #e64a19;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .tracking-header {
+        padding: 16px 5%;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .back-link {
+        font-size: 12px;
+        text-align: right;
+    }
+
+    .tracking-container {
+        margin: 24px auto;
+    }
+
+    .tracking-card {
+        padding: 20px;
+    }
+
+    .tracking-card h1 {
+        font-size: 24px;
+    }
+
+    .order-info {
+        grid-template-columns: 1fr;
+    }
+
+    .tracking-progress {
+        margin: 28px 0;
+    }
+
+    .step-circle {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+
+    .progress-line {
+        margin-top: 14px;
+        margin-left: 4px;
+        margin-right: 4px;
+    }
+
+    .step-label {
+        font-size: 10px;
+    }
+
+    .tracking-item,
+    .tracking-total {
+        font-size: 14px;
+    }
+}

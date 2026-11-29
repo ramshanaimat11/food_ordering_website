@@ -1,38 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order History | Food Hub</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/profile.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>Order History | Flavor Hub</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../css/order-history.css">
 </head>
+
 <body>
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="home.html" class="brand"><i class="fas fa-fire-flame-curved"></i> FOOD<span>HUB</span></a>
-            <nav class="nav-links">
-                <a href="home.html">Home</a>
-                <a href="menu.html">Menu</a>
-                <a href="order-history.html" class="active">Orders</a>
-                <button class="cart-trigger-btn" onclick="window.location.href='cart.html'">
-                    <i class="fas fa-shopping-bag"></i> Cart <span class="badge">0</span>
-                </button>
-                <a href="profile.html"><i class="fas fa-user"></i></a>
-            </nav>
-        </div>
+
+    <!-- Header -->
+    <header class="header">
+
+        <a href="home.html" class="logo">
+            Flavor Hub
+        </a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+
     </header>
 
-    <main class="container" style="max-width: 900px;">
-        <div class="account-card">
-            <h2><i class="fas fa-history" style="color:var(--primary); margin-right:8px;"></i> Your Order History</h2>
-            <div id="ordersListContainer"></div>
+    <!-- Main Section -->
+    <main class="container">
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <h1>My Order History</h1>
+            <a href="dashboard.html" class="admin-dashboard-link">
+               Admin Dashboard
+           </a>
+
+            <p>
+                View your previous and current orders.
+            </p>
+
+        </section>
+
+        <!-- Orders will be displayed here -->
+        <div id="orderHistory" class="order-history"></div>
+
+        <!-- Empty Orders Message -->
+        <div id="emptyMessage" class="empty-message">
+
+            <h2>No Orders Yet</h2>
+
+            <p>
+                You haven't placed any orders yet.
+                Start exploring our delicious food menu!
+            </p>
+
+            <a href="menu.html" class="menu-button">
+                Explore Menu
+            </a>
+
         </div>
+
     </main>
 
-    <script src="../js/storage.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/orders.js"></script>
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 Flavor Hub | Food Ordering Website
+        </p>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="../js/order-history.js"></script>
+
 </body>
+
 </html>
