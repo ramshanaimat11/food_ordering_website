@@ -292,4 +292,14 @@ function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 2500);
+}// --- Week 1 Day 3: Clean Empty & Error State Handler ---
+function renderMenuStatusMessage(container, title, subtitle, showRetry = false) {
+  if (!container) return;
+  container.innerHTML = `
+    <div class="menu-status-box" style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; background: #fff8f3; border: 1px dashed #ff6b35; border-radius: 12px; margin: 1rem 0;">
+      <h3 style="margin-bottom: 0.4rem; color: #222;">${title}</h3>
+      <p style="color: #666; margin-bottom: ${showRetry ? '1rem' : '0'};">${subtitle}</p>
+      ${showRetry ? `<button onclick="location.reload()" style="padding: 8px 18px; border: none; border-radius: 20px; background: #ff6b35; color: #fff; font-weight: 600; cursor: pointer;">Retry Loading Menu</button>` : ''}
+    </div>
+  `;
 }
