@@ -302,4 +302,34 @@ function renderMenuStatusMessage(container, title, subtitle, showRetry = false) 
       ${showRetry ? `<button onclick="location.reload()" style="padding: 8px 18px; border: none; border-radius: 20px; background: #ff6b35; color: #fff; font-weight: 600; cursor: pointer;">Retry Loading Menu</button>` : ''}
     </div>
   `;
+}// --- Week 2 Day 1: Debounced API Search & Category Fetcher ---
+function debounceMenuSearch(fn, delay = 300) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+}
+
+async function fetchFilteredMenu(category = "All", search = "") {
+  const params = new URLSearchParams();
+  if (category && category.toLowerCase() !== "all") {
+    params.append("category", category);
+  }
+  if (search && search.trim() !== "") {
+    params.append("search", search.trim());
+  }
+
+  const queryString = params.toString();
+  const url = `../php/get_menu.php${queryString ? `?${queryString}` : ""}`;
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+    const data = await response.json();
+    return data.status === "success" ? data.items : [];
+  } catch (error) {
+    console.error("Failed to fetch filtered menu:", error);
+    return null;
+  }
 }
