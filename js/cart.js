@@ -171,4 +171,28 @@ function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 2500);
+}// --- Week 2 Day 2: Backend Promo Code Verification Helper ---
+async function verifyPromoCodeFromServer(rawCode) {
+  const code = (rawCode || "").trim().toUpperCase();
+  if (!code) {
+    return { valid: false, discount: 0, message: "Please enter a promo code first." };
+  }
+
+  try {
+    const response = await fetch(`../php/check_promo.php?code=${encodeURIComponent(code)}`);
+    if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+    const data = await response.json();
+
+    if (data.valid || data.status === "success") {
+      return {
+        valid: true,
+        discount: Number(data.discount_percent || data.discount || 0),
+        message: `Promo code ${code} applied!`
+      };
+    }
+    return { valid: false, discount: 0, message: data.message || "Invalid or expired promo code." };
+  } catch (error) {
+    console.error("Promo verification failed:", error);
+    return { valid: false, discount: 0, message: "Unable to verify promo code right now." };
+  }
 }
