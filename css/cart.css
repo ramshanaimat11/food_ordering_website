@@ -179,4 +179,35 @@
     .cart-grid {
         grid-template-columns: 1fr;
     }
+}/* --- Week 2 Day 3: Promo Feedback & Discount Summary Styling --- */
+.promo-feedback, #promo-message {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.promo-feedback.success, #promo-message.success {
+  background-color: #e8f8f0;
+  color: #16794c;
+  border: 1px solid #a3e4c3;
+}
+
+.promo-feedback.error, #promo-message.error {
+  background-color: #fdecea;
+  color: #b42318;
+  border: 1px solid #f5b7b1;
+}
+
+.discount-row, .summary-discount {
+  color: #16794c;
+  font-weight: 700;
+}
+
+.cart-summary-card, .order-summary {
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease;
 }
