@@ -196,3 +196,34 @@ async function verifyPromoCodeFromServer(rawCode) {
     return { valid: false, discount: 0, message: "Unable to verify promo code right now." };
   }
 }
+// --- Week 2 Day 4: Clean Cart Totals & Currency Formatting Helper ---
+function formatPKR(amount) {
+  const numeric = Math.max(0, Math.round(Number(amount) || 0));
+  return `Rs. ${numeric.toLocaleString("en-PK")}`;
+}
+
+function calculateCartBreakdown(items = [], discountPercent = 0, deliveryFee = 150) {
+  const subtotal = items.reduce((sum, item) => {
+    const price = Number(item.price) || 0;
+    const qty = Number(item.quantity || item.qty) || 1;
+    return sum + price * qty;
+  }, 0);
+
+  const validDiscount = Math.min(Math.max(Number(discountPercent) || 0, 0), 100);
+  const discountAmount = Math.round((subtotal * validDiscount) / 100);
+  const appliedDelivery = subtotal > 0 ? Number(deliveryFee) || 0 : 0;
+  const grandTotal = Math.max(0, subtotal - discountAmount + appliedDelivery);
+
+  return {
+    subtotal,
+    discountAmount,
+    deliveryFee: appliedDelivery,
+    grandTotal,
+    formatted: {
+      subtotal: formatPKR(subtotal),
+      discount: formatPKR(discountAmount),
+      delivery: formatPKR(appliedDelivery),
+      total: formatPKR(grandTotal)
+    }
+  };
+}
