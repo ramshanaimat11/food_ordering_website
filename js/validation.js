@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
             emailInput,
             "valEmailError",
             Validator.isValidEmail(emailInput.value),
-            "Please enter a valid email address (e.g. user@foodhub.com)."
+            "Please enter a valid email address (e.g. user@Flavour Hub.com)."
         );
     }
 
