@@ -48,7 +48,58 @@ if (strlen($password) < 6) {
 // 4. XSS sanitization for full name
 $full_name = htmlspecialchars($full_name, ENT_QUOTES, 'UTF-8');
 
-// 5. Secure password hashing (Day 2 addition)
+// 5. Secure password hashing
 $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
+// 6. Check if email already exists (Day 3 addition)
+$check_stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
+if (!$check_stmt) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Database error: " . $conn->error
+    ]);
+    exit;
+}
+
+$check_stmt->bind_param("s", $email);
+$check_stmt->execute();
+$check_stmt->store_result();
+
+if ($check_stmt->num_rows > 0) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Email is already registered."
+    ]);
+    $check_stmt->close();
+    $conn->close();
+    exit;
+}
+$check_stmt->close();
+
+// 7. Insert new user into database (Day 3 addition)
+$insert_stmt = $conn->prepare("INSERT INTO users (full_name, email, password) VALUES (?, ?, ?)");
+if (!$insert_stmt) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Database error: " . $conn->error
+    ]);
+    exit;
+}
+
+$insert_stmt->bind_param("sss", $full_name, $email, $hashed_password);
+
+if ($insert_stmt->execute()) {
+    echo json_encode([
+        "status" => "success",
+        "message" => "Registration successful!"
+    ]);
+} else {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Registration failed. Please try again."
+    ]);
+}
+
+$insert_stmt->close();
+$conn->close();
 ?>
