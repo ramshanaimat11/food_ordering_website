@@ -59,3 +59,21 @@
     <script src="../js/logout.js"></script>
 </body>
 </html>
+<script>
+        async function performLogout() {
+            try {
+                await fetch("../php/logout.php", { method: "POST" });
+            } catch (error) {
+                console.warn("Server logout request failed:", error);
+            } finally {
+                localStorage.removeItem("user");
+                sessionStorage.clear();
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1500);
+            }
+        }
+
+        performLogout();
+    </script>
