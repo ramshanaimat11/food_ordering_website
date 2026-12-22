@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logging Out - Food Hub</title>
+    <title>Login - Food Hub</title>
     <style>
         * {
             box-sizing: border-box;
@@ -19,70 +19,182 @@
             min-height: 100vh;
             padding: 20px;
         }
-        .logout-card {
+        .auth-card {
             background: #ffffff;
             width: 100%;
-            max-width: 380px;
-            padding: 36px 28px;
+            max-width: 400px;
+            padding: 32px;
             border-radius: 12px;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+        .auth-card h2 {
             text-align: center;
-        }
-        .spinner {
-            width: 38px;
-            height: 38px;
-            border: 4px solid #f0f0f0;
-            border-top: 4px solid #e65100;
-            border-radius: 50%;
-            margin: 0 auto 18px;
-            animation: spin 0.9s linear infinite;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        .logout-card h2 {
             color: #222;
-            font-size: 20px;
             margin-bottom: 8px;
         }
-        .logout-card p {
+        .auth-card p.subtitle {
+            text-align: center;
             color: #666;
             font-size: 14px;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
-        .btn-login {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: #e65100;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 8px;
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
             font-size: 14px;
             font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
         }
-        .btn-login:hover {
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus {
+            border-color: #e65100;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #e65100;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-submit:hover {
             background-color: #bf360c;
+        }
+        .message {
+            margin-top: 14px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+        .message.success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+        .message.error {
+            background-color: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+        .auth-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #555;
+        }
+        .auth-link a {
+            color: #e65100;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .auth-link a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
 
-    <div class="logout-card">
-        <div class="spinner"></div>
-        <h2>Logging you out...</h2>
-        <p>You have been safely signed out of Food Hub. Redirecting to login page.</p>
-        <a href="login.html" class="btn-login">Go to Login Now</a>
+    <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login to continue to Food Hub</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <button type="button" id="togglePassword" style="padding: 0 12px; border: 1px solid #ccc; border-radius: 8px; background: #f9f9f9; cursor: pointer;">Show</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Login</button>
+        </form>
+
+        <div id="responseMessage" class="message"></div>
+
+        <p class="auth-link">
+            Don't have an account? <a href="register.html">Register here</a>
+        </p>
     </div>
 
     <script>
-        // Client-side user session clear karein
-        localStorage.removeItem("user");
-        sessionStorage.clear();
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
 
-        // 1.5 second baad login page par redirect karein
-        setTimeout(() => {
-            window.location.href = "login.html";
-        }, 1500);
+            const submitBtn = document.getElementById("submitBtn");
+            const msgBox = document.getElementById("responseMessage");
+
+            const payload = {
+                email: document.getElementById("email").value.trim(),
+                password: document.getElementById("password").value
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Logging in...";
+            msgBox.className = "message";
+            msgBox.textContent = "";
+
+            try {
+                const response = await fetch("../php/login.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    msgBox.className = "message success";
+                    msgBox.textContent = result.message;
+
+                    if (result.user) {
+                        localStorage.setItem("user", JSON.stringify(result.user));
+                    }
+
+                    setTimeout(() => {
+                        window.location.href = "home.html";
+                    }, 1200);
+                } else {
+                    msgBox.className = "message error";
+                    msgBox.textContent = result.message || "Invalid email or password.";
+                }
+            } catch (error) {
+                msgBox.className = "message error";
+                msgBox.textContent = "Unable to connect to the server.";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Login";
+            }
+        });
+
+        document.getElementById("togglePassword").addEventListener("click", function () {
+            const pwdInput = document.getElementById("password");
+            const isHidden = pwdInput.type === "password";
+            pwdInput.type = isHidden ? "text" : "password";
+            this.textContent = isHidden ? "Hide" : "Show";
+        });
     </script>
 
 </body>
