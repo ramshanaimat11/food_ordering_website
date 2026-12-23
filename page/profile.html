@@ -3,71 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile | Flavour Hub</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/auth.css">
-    <link rel="stylesheet" href="../css/profile.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>My Profile - Food Hub</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .profile-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+        .profile-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .avatar {
+            width: 72px;
+            height: 72px;
+            background-color: #e65100;
+            color: #fff;
+            font-size: 28px;
+            font-weight: bold;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 12px;
+        }
+        .profile-header h2 {
+            color: #222;
+            font-size: 22px;
+        }
+        .profile-header p {
+            color: #666;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus {
+            border-color: #e65100;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #e65100;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 6px;
+        }
+        .btn-submit:hover {
+            background-color: #bf360c;
+        }
+        .message {
+            margin-top: 14px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+        .message.success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+        .message.error {
+            background-color: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+        }
+        .nav-links a {
+            color: #e65100;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        .nav-links a.logout {
+            color: #c62828;
+        }
+    </style>
 </head>
 <body>
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="home.html" class="brand"><i class="fas fa-fire-flame-curved"></i> Flavour <span>Hub</span></a>
-            <nav class="nav-links">
-                <a href="home.html">Home</a>
-                <a href="menu.html">Menu</a>
-                <a href="order-history.html">Orders</a>
-                <button class="cart-trigger-btn" onclick="window.location.href='cart.html'">
-                    <i class="fas fa-shopping-bag"></i> Cart <span class="badge">0</span>
-                </button>
-            </nav>
+
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="avatar" id="userAvatar">U</div>
+            <h2 id="displayName">Guest User</h2>
+            <p id="displayEmail">Please log in to view your profile</p>
         </div>
-    </header>
 
-    <main class="container account-layout">
-        <aside class="account-sidebar">
-            <div class="user-mini-card">
-                <div class="user-avatar" id="userAvatarInitial">U</div>
-                <h3 id="sidebarUserName">User</h3>
-                <p id="sidebarUserEmail" style="font-size:12px; color:var(--text-muted);"></p>
+        <form id="profileForm">
+            <div class="form-group">
+                <label for="full_name">Full Name</label>
+                <input type="text" id="full_name" name="full_name" placeholder="Enter your full name" required>
             </div>
-            <nav class="sidebar-nav">
-                <a href="profile.html" class="active"><i class="fas fa-user"></i> My Profile</a>
-                <a href="address.html"><i class="fas fa-map-marker-alt"></i> Saved Addresses</a>
-                <a href="order-history.html"><i class="fas fa-receipt"></i> Order History</a>
-                <a href="dashboard.html"><i class="fas fa-chart-line"></i> Admin Panel</a>
-                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
-            </nav>
-        </aside>
 
-        <section>
-            <div class="account-card">
-                <h2><i class="fas fa-user-edit" style="color:var(--primary); margin-right:8px;"></i> Profile Information</h2>
-                <form id="profileForm">
-                    <div class="form-group">
-                        <label for="profName">Full Name</label>
-                        <input type="text" id="profName" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="profEmail">Email Address (Read-Only)</label>
-                        <input type="email" id="profEmail" readonly style="opacity:0.7;">
-                    </div>
-                    <div class="form-group">
-                        <label for="profPhone">Phone Number</label>
-                        <input type="tel" id="profPhone" required>
-                    </div>
-                    <button type="submit" class="primary-btn">Save Changes</button>
-                </form>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" readonly style="background-color: #f5f5f5; cursor: not-allowed;">
             </div>
-        </section>
-    </main>
 
-    <div id="toast" class="toast"></div>
-    <script src="../js/storage.js"></script>
-    <script src="../js/security.js"></script>
-    <script src="../js/validation.js"></script>
-    <script src="../js/session.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/profile.js"></script>
+            <button type="submit" class="btn-submit" id="saveBtn">Update Profile</button>
+        </form>
+
+        <div id="responseMessage" class="message"></div>
+
+        <div class="nav-links">
+            <a href="home.html">Back to Home</a>
+            <a href="address.html">Manage Addresses</a>
+            <a href="logout.html" class="logout">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        // localStorage se logged-in user data load karein
+        const savedUser = JSON.parse(localStorage.getItem("user") || "null");
+
+        if (savedUser) {
+            const name = savedUser.full_name || savedUser.name || "User";
+            const email = savedUser.email || "";
+
+            document.getElementById("userAvatar").textContent = name.charAt(0).toUpperCase();
+            document.getElementById("displayName").textContent = name;
+            document.getElementById("displayEmail").textContent = email;
+
+            document.getElementById("full_name").value = name;
+            document.getElementById("email").value = email;
+        }
+
+        document.getElementById("profileForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const msgBox = document.getElementById("responseMessage");
+            const newName = document.getElementById("full_name").value.trim();
+
+            if (!newName) {
+                msgBox.className = "message error";
+                msgBox.textContent = "Full name cannot be empty.";
+                return;
+            }
+
+            // Abhi client-side localStorage update karein (kal php backend se connect karenge)
+            const updatedUser = savedUser ? { ...savedUser, full_name: newName } : {
+                full_name: newName,
+                email: document.getElementById("email").value.trim()
+            };
+            localStorage.setItem("user", JSON.stringify(updatedUser));
+
+            document.getElementById("userAvatar").textContent = newName.charAt(0).toUpperCase();
+            document.getElementById("displayName").textContent = newName;
+
+            msgBox.className = "message success";
+            msgBox.textContent = "Profile updated locally!";
+        });
+    </script>
+
 </body>
 </html>
