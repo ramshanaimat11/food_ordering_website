@@ -164,7 +164,7 @@
 
     <script>
         // localStorage se logged-in user data load karein
-        const savedUser = JSON.parse(localStorage.getItem("user") || "null");
+        let savedUser = JSON.parse(localStorage.getItem("user") || "null");
 
         if (savedUser) {
             const name = savedUser.full_name || savedUser.name || "User";
@@ -178,9 +178,10 @@
             document.getElementById("email").value = email;
         }
 
-        document.getElementById("profileForm").addEventListener("submit", function (e) {
+        document.getElementById("profileForm").addEventListener("submit", async function (e) {
             e.preventDefault();
 
+            const saveBtn = document.getElementById("saveBtn");
             const msgBox = document.getElementById("responseMessage");
             const newName = document.getElementById("full_name").value.trim();
 
@@ -190,18 +191,41 @@
                 return;
             }
 
-            // Abhi client-side localStorage update karein (kal php backend se connect karenge)
-            const updatedUser = savedUser ? { ...savedUser, full_name: newName } : {
-                full_name: newName,
-                email: document.getElementById("email").value.trim()
-            };
-            localStorage.setItem("user", JSON.stringify(updatedUser));
+            saveBtn.disabled = true;
+            saveBtn.textContent = "Updating...";
+            msgBox.className = "message";
+            msgBox.textContent = "";
 
-            document.getElementById("userAvatar").textContent = newName.charAt(0).toUpperCase();
-            document.getElementById("displayName").textContent = newName;
+            try {
+                const response = await fetch("../php/update_profile.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ full_name: newName })
+                });
 
-            msgBox.className = "message success";
-            msgBox.textContent = "Profile updated locally!";
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    // Database ke saath localStorage bhi update karein
+                    savedUser = result.user || { ...savedUser, full_name: newName };
+                    localStorage.setItem("user", JSON.stringify(savedUser));
+
+                    document.getElementById("userAvatar").textContent = newName.charAt(0).toUpperCase();
+                    document.getElementById("displayName").textContent = newName;
+
+                    msgBox.className = "message success";
+                    msgBox.textContent = result.message || "Profile updated successfully!";
+                } else {
+                    msgBox.className = "message error";
+                    msgBox.textContent = result.message || "Failed to update profile.";
+                }
+            } catch (error) {
+                msgBox.className = "message error";
+                msgBox.textContent = "Unable to connect to the server.";
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = "Update Profile";
+            }
         });
     </script>
 
