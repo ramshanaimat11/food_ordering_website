@@ -11,7 +11,6 @@
 </head>
 <body>
 
-    <!-- Top Navigation Bar -->
     <header class="navbar">
         <div class="nav-container">
             <a href="home.html" class="brand">
@@ -25,7 +24,6 @@
         </div>
     </header>
 
-    <!-- Logout Confirmation Card -->
     <main class="auth-wrapper">
         <div class="auth-card logout-card">
             <div class="logout-icon-circle">
@@ -54,26 +52,10 @@
 
     <div id="toast" class="toast"></div>
 
-    <script src="../js/storage.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/logout.js"></script>
+    <script>
+        localStorage.removeItem("user");
+        sessionStorage.removeItem("foodCart");
+        sessionStorage.removeItem("orderSummary");
+    </script>
 </body>
 </html>
-<script>
-        async function performLogout() {
-            try {
-                await fetch("../php/logout.php", { method: "POST" });
-            } catch (error) {
-                console.warn("Server logout request failed:", error);
-            } finally {
-                localStorage.removeItem("user");
-                sessionStorage.clear();
-
-                setTimeout(() => {
-                    window.location.href = "login.html";
-                }, 1500);
-            }
-        }
-
-        performLogout();
-    </script>

@@ -3,189 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Food Hub</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #f4f6f8;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .auth-card {
-            background: #ffffff;
-            width: 100%;
-            max-width: 400px;
-            padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-        }
-        .auth-card h2 {
-            text-align: center;
-            color: #222;
-            margin-bottom: 8px;
-        }
-        .auth-card p.subtitle {
-            text-align: center;
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 24px;
-        }
-        .form-group {
-            margin-bottom: 16px;
-        }
-        .form-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 6px;
-        }
-        .form-group input {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .form-group input:focus {
-            border-color: #e65100;
-        }
-        .btn-submit {
-            width: 100%;
-            padding: 12px;
-            background-color: #e65100;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-        .btn-submit:hover {
-            background-color: #bf360c;
-        }
-        .message {
-            margin-top: 14px;
-            padding: 10px;
-            border-radius: 6px;
-            font-size: 14px;
-            text-align: center;
-            display: none;
-        }
-        .message.success {
-            background-color: #e8f5e9;
-            color: #2e7d32;
-            display: block;
-        }
-        .message.error {
-            background-color: #ffebee;
-            color: #c62828;
-            display: block;
-        }
-        .auth-link {
-            text-align: center;
-            margin-top: 18px;
-            font-size: 14px;
-            color: #555;
-        }
-        .auth-link a {
-            color: #e65100;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .auth-link a:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <title>Login | Flavour Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <div class="auth-card">
-        <h2>Welcome Back</h2>
-        <p class="subtitle">Login to continue to Food Hub</p>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="brand">
+                <i class="fas fa-fire-flame-curved"></i> Flavour <span>Hub</span>
+            </a>
+            <nav class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="register.html">Register</a>
+            </nav>
+        </div>
+    </header>
 
-        <form id="loginForm">
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" placeholder="Enter your email" required>
-            </div>
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Login to continue to Flavour Hub</p>
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <div style="display: flex; gap: 8px;">
-                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
-                    <button type="button" id="togglePassword" style="padding: 0 12px; border: 1px solid #ccc; border-radius: 8px; background: #f9f9f9; cursor: pointer;">Show</button>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
                 </div>
-            </div>
 
-            <button type="submit" class="btn-submit" id="submitBtn">Login</button>
-        </form>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        <button type="button" id="togglePassword" class="secondary-btn" style="padding: 0 12px;">Show</button>
+                    </div>
+                </div>
 
-        <div id="responseMessage" class="message"></div>
+                <button type="submit" class="primary-btn full-width" id="submitBtn">Login</button>
+            </form>
 
-        <p class="auth-link">
-            Don't have an account? <a href="register.html">Register here</a>
-        </p>
-    </div>
+            <div id="responseMessage" style="margin-top: 14px; text-align: center; font-size: 14px;"></div>
+
+            <p class="auth-link" style="margin-top: 18px; text-align: center;">
+                Don't have an account? <a href="register.html">Register here</a>
+            </p>
+        </div>
+    </main>
 
     <script>
-        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
             e.preventDefault();
 
-            const submitBtn = document.getElementById("submitBtn");
             const msgBox = document.getElementById("responseMessage");
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
 
-            const payload = {
-                email: document.getElementById("email").value.trim(),
-                password: document.getElementById("password").value
-            };
+            const users = JSON.parse(localStorage.getItem("fhUsers") || "[]");
+            const foundUser = users.find(u => u.email === email && u.password === password);
 
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Logging in...";
-            msgBox.className = "message";
-            msgBox.textContent = "";
+            if (foundUser) {
+                localStorage.setItem("user", JSON.stringify({
+                    full_name: foundUser.full_name,
+                    name: foundUser.name,
+                    email: foundUser.email
+                }));
 
-            try {
-                const response = await fetch("../php/login.php", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
-                });
+                msgBox.style.color = "#22c55e";
+                msgBox.textContent = "Login successful! Redirecting...";
 
-                const result = await response.json();
-
-                if (result.status === "success") {
-                    msgBox.className = "message success";
-                    msgBox.textContent = result.message;
-
-                    if (result.user) {
-                        localStorage.setItem("user", JSON.stringify(result.user));
-                    }
-
-                    setTimeout(() => {
-                        window.location.href = "home.html";
-                    }, 1200);
-                } else {
-                    msgBox.className = "message error";
-                    msgBox.textContent = result.message || "Invalid email or password.";
-                }
-            } catch (error) {
-                msgBox.className = "message error";
-                msgBox.textContent = "Unable to connect to the server.";
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Login";
+                setTimeout(() => {
+                    window.location.href = "home.html";
+                }, 1000);
+            } else {
+                msgBox.style.color = "#ef4444";
+                msgBox.textContent = "Invalid email or password.";
             }
         });
 
