@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile - Food Hub</title>
+    <title>My Profile - Flavour Hub</title>
     <style>
         * {
             box-sizing: border-box;
@@ -136,7 +136,7 @@
         <div class="profile-header">
             <div class="avatar" id="userAvatar">U</div>
             <h2 id="displayName">Guest User</h2>
-            <p id="displayEmail">Please log in to view your profile</p>
+            <p id="displayEmail">Please enter your details below</p>
         </div>
 
         <form id="profileForm">
@@ -147,7 +147,7 @@
 
             <div class="form-group">
                 <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" placeholder="Enter your email" readonly style="background-color: #f5f5f5; cursor: not-allowed;">
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
             </div>
 
             <button type="submit" class="btn-submit" id="saveBtn">Update Profile</button>
@@ -158,32 +158,35 @@
         <div class="nav-links">
             <a href="home.html">Back to Home</a>
             <a href="address.html">Manage Addresses</a>
-            <a href="logout.html" class="logout">Logout</a>
+            <a href="logout.html" class="logout" id="logoutLink">Logout</a>
         </div>
     </div>
 
     <script>
-        // localStorage se logged-in user data load karein
+        // Load saved user from localStorage
         let savedUser = JSON.parse(localStorage.getItem("user") || "null");
+
+        function updateProfileHeader(name, email) {
+            document.getElementById("userAvatar").textContent = name.charAt(0).toUpperCase();
+            document.getElementById("displayName").textContent = name;
+            document.getElementById("displayEmail").textContent = email || "No email saved";
+        }
 
         if (savedUser) {
             const name = savedUser.full_name || savedUser.name || "User";
             const email = savedUser.email || "";
 
-            document.getElementById("userAvatar").textContent = name.charAt(0).toUpperCase();
-            document.getElementById("displayName").textContent = name;
-            document.getElementById("displayEmail").textContent = email;
-
+            updateProfileHeader(name, email);
             document.getElementById("full_name").value = name;
             document.getElementById("email").value = email;
         }
 
-        document.getElementById("profileForm").addEventListener("submit", async function (e) {
+        document.getElementById("profileForm").addEventListener("submit", function (e) {
             e.preventDefault();
 
-            const saveBtn = document.getElementById("saveBtn");
             const msgBox = document.getElementById("responseMessage");
             const newName = document.getElementById("full_name").value.trim();
+            const newEmail = document.getElementById("email").value.trim();
 
             if (!newName) {
                 msgBox.className = "message error";
@@ -191,41 +194,30 @@
                 return;
             }
 
-            saveBtn.disabled = true;
-            saveBtn.textContent = "Updating...";
-            msgBox.className = "message";
-            msgBox.textContent = "";
-
-            try {
-                const response = await fetch("../php/update_profile.php", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ full_name: newName })
-                });
-
-                const result = await response.json();
-
-                if (result.status === "success") {
-                    // Database ke saath localStorage bhi update karein
-                    savedUser = result.user || { ...savedUser, full_name: newName };
-                    localStorage.setItem("user", JSON.stringify(savedUser));
-
-                    document.getElementById("userAvatar").textContent = newName.charAt(0).toUpperCase();
-                    document.getElementById("displayName").textContent = newName;
-
-                    msgBox.className = "message success";
-                    msgBox.textContent = result.message || "Profile updated successfully!";
-                } else {
-                    msgBox.className = "message error";
-                    msgBox.textContent = result.message || "Failed to update profile.";
-                }
-            } catch (error) {
+            if (!newEmail) {
                 msgBox.className = "message error";
-                msgBox.textContent = "Unable to connect to the server.";
-            } finally {
-                saveBtn.disabled = false;
-                saveBtn.textContent = "Update Profile";
+                msgBox.textContent = "Please enter a valid email address.";
+                return;
             }
+
+            // Save locally in browser (works on Vercel without PHP/MySQL)
+            savedUser = {
+                ...savedUser,
+                full_name: newName,
+                name: newName,
+                email: newEmail
+            };
+            localStorage.setItem("user", JSON.stringify(savedUser));
+
+            updateProfileHeader(newName, newEmail);
+
+            msgBox.className = "message success";
+            msgBox.textContent = "Profile updated successfully!";
+        });
+
+        // Clear user on Logout click
+        document.getElementById("logoutLink").addEventListener("click", function () {
+            localStorage.removeItem("user");
         });
     </script>
 
