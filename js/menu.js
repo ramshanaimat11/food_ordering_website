@@ -362,11 +362,3 @@ function showToast(msg) {
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 2500);
 }
-```[cite: 7]
-
-### Ab bas yeh 2 steps karein:
-1. **`js/menu.js`** ko save (`Ctrl + S`) karke GitHub par push kar dein:
-   ```bash
-   git add js/menu.js
-   git commit -m "Use static menu items in menu.js for Vercel"
-   git push
