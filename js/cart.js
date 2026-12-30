@@ -1,8 +1,15 @@
-// Cart Page JavaScript - Connected with PHP Promo Validation API
+// Cart Page JavaScript - Static Promo Validation for Vercel (No PHP/MySQL Needed)
 
 let cart = JSON.parse(sessionStorage.getItem("foodCart")) || [];
 let discountPercent = 0;
 let deliveryFee = 150;
+
+// Valid Promo Codes (Add or edit codes here)
+const PROMO_CODES = {
+    "HUB20": 20,
+    "SAVE10": 10,
+    "WELCOME15": 15
+};
 
 document.addEventListener("DOMContentLoaded", () => {
     renderCart();
@@ -96,6 +103,7 @@ function setupCartEvents() {
     document.getElementById("clearCartBtn").addEventListener("click", () => {
         if (cart.length === 0) return;
         cart = [];
+        discountPercent = 0;
         sessionStorage.removeItem("foodCart");
         sessionStorage.removeItem("orderSummary");
         renderCart();
@@ -109,9 +117,9 @@ function setupCartEvents() {
         });
     });
 
-    // Validate Promo Code from MySQL Backend
-    document.getElementById("applyPromoBtn").addEventListener("click", async () => {
-        const code = document.getElementById("promoInput").value.trim();
+    // Validate Promo Code Locally (Works on Vercel)
+    document.getElementById("applyPromoBtn").addEventListener("click", () => {
+        const code = document.getElementById("promoInput").value.trim().toUpperCase();
         const feedback = document.getElementById("promoFeedback");
 
         if (!code) {
@@ -120,24 +128,17 @@ function setupCartEvents() {
             return;
         }
 
-        try {
-            const response = await fetch(`../php/check_promo.php?code=${encodeURIComponent(code)}`);
-            const data = await response.json();
-
-            if (data.status === "success") {
-                discountPercent = data.discount_percent;
-                feedback.textContent = data.message;
-                feedback.style.color = "green";
-                renderCart();
-            } else {
-                discountPercent = 0;
-                feedback.textContent = data.message;
-                feedback.style.color = "red";
-                renderCart();
-            }
-        } catch (error) {
-            feedback.textContent = "Server error verifying promo code.";
+        if (PROMO_CODES[code]) {
+            discountPercent = PROMO_CODES[code];
+            feedback.textContent = `Promo code ${code} applied! (${discountPercent}% OFF)`;
+            feedback.style.color = "#4caf50";
+            renderCart();
+            showToast(`${discountPercent}% discount applied!`);
+        } else {
+            discountPercent = 0;
+            feedback.textContent = "Invalid promo code. Try SAVE10 or HUB20.";
             feedback.style.color = "red";
+            renderCart();
         }
     });
 
@@ -171,59 +172,4 @@ function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 2500);
-}// --- Week 2 Day 2: Backend Promo Code Verification Helper ---
-async function verifyPromoCodeFromServer(rawCode) {
-  const code = (rawCode || "").trim().toUpperCase();
-  if (!code) {
-    return { valid: false, discount: 0, message: "Please enter a promo code first." };
-  }
-
-  try {
-    const response = await fetch(`../php/check_promo.php?code=${encodeURIComponent(code)}`);
-    if (!response.ok) throw new Error(`HTTP error ${response.status}`);
-    const data = await response.json();
-
-    if (data.valid || data.status === "success") {
-      return {
-        valid: true,
-        discount: Number(data.discount_percent || data.discount || 0),
-        message: `Promo code ${code} applied!`
-      };
-    }
-    return { valid: false, discount: 0, message: data.message || "Invalid or expired promo code." };
-  } catch (error) {
-    console.error("Promo verification failed:", error);
-    return { valid: false, discount: 0, message: "Unable to verify promo code right now." };
-  }
-}
-// --- Week 2 Day 4: Clean Cart Totals & Currency Formatting Helper ---
-function formatPKR(amount) {
-  const numeric = Math.max(0, Math.round(Number(amount) || 0));
-  return `Rs. ${numeric.toLocaleString("en-PK")}`;
-}
-
-function calculateCartBreakdown(items = [], discountPercent = 0, deliveryFee = 150) {
-  const subtotal = items.reduce((sum, item) => {
-    const price = Number(item.price) || 0;
-    const qty = Number(item.quantity || item.qty) || 1;
-    return sum + price * qty;
-  }, 0);
-
-  const validDiscount = Math.min(Math.max(Number(discountPercent) || 0, 0), 100);
-  const discountAmount = Math.round((subtotal * validDiscount) / 100);
-  const appliedDelivery = subtotal > 0 ? Number(deliveryFee) || 0 : 0;
-  const grandTotal = Math.max(0, subtotal - discountAmount + appliedDelivery);
-
-  return {
-    subtotal,
-    discountAmount,
-    deliveryFee: appliedDelivery,
-    grandTotal,
-    formatted: {
-      subtotal: formatPKR(subtotal),
-      discount: formatPKR(discountAmount),
-      delivery: formatPKR(appliedDelivery),
-      total: formatPKR(grandTotal)
-    }
-  };
 }
