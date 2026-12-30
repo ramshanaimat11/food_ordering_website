@@ -45,8 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
             itemDiv.className = "checkout-item";
 
             const itemName = document.createElement("span");
-            itemName.textContent =
-                `${item.name} x ${item.quantity}`;
+            itemName.textContent = `${item.name} x ${item.quantity}`;
 
             const itemPrice = document.createElement("strong");
             itemPrice.textContent = formatPrice(itemTotal);
@@ -60,20 +59,11 @@ document.addEventListener("DOMContentLoaded", function () {
         // Calculate Bill
         const savedSubtotal = Number(summary.subtotal);
 
-        if (!Number.isFinite(savedSubtotal) ||
-            savedSubtotal !== subtotal) {
-<<<<<<< HEAD
+        if (!Number.isFinite(savedSubtotal) || savedSubtotal !== subtotal) {
             summary.subtotal = Math.round(subtotal);
             summary.tax = Math.round(subtotal * 0.08);
             summary.deliveryFee = 0;
             summary.discount = 0;
-=======
-
-            summary.subtotal = subtotal.toFixed(2);
-            summary.tax = (subtotal * 0.08).toFixed(2);
-            summary.deliveryFee = "0.00";
-            summary.discount = "0.00";
->>>>>>> df3ff85 (Order History)
         }
 
         const tax = Number(summary.tax) || 0;
@@ -85,17 +75,10 @@ document.addEventListener("DOMContentLoaded", function () {
         checkoutTotal.textContent = formatPrice(total);
 
         // Save Updated Summary
-<<<<<<< HEAD
+        summary.subtotal = Math.round(subtotal);
         summary.total = Math.round(total);
-=======
-        summary.subtotal = subtotal.toFixed(2);
-        summary.total = total.toFixed(2);
->>>>>>> df3ff85 (Order History)
 
-        sessionStorage.setItem(
-            "orderSummary",
-            JSON.stringify(summary)
-        );
+        sessionStorage.setItem("orderSummary", JSON.stringify(summary));
 
         // Display Bill Details
         const billDetails = document.createElement("div");
@@ -128,23 +111,15 @@ document.addEventListener("DOMContentLoaded", function () {
     // Generate Short and Unique Order ID
     function generateOrderId(orders) {
 
-        let counter = Number(
-            localStorage.getItem("foodOrderCounter")
-        ) || 1000;
-
+        let counter = Number(localStorage.getItem("foodOrderCounter")) || 1000;
         let orderId;
 
         do {
             counter++;
             orderId = "FH" + counter;
-        } while (
-            orders.some(order => order.orderId === orderId)
-        );
+        } while (orders.some(order => order.orderId === orderId));
 
-        localStorage.setItem(
-            "foodOrderCounter",
-            counter.toString()
-        );
+        localStorage.setItem("foodOrderCounter", counter.toString());
 
         return orderId;
     }
@@ -187,9 +162,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const paymentMethod = selectedPayment.value;
 
         // Get Existing Orders
-        let orders = JSON.parse(
-            localStorage.getItem("foodOrders")
-        ) || [];
+        let orders = JSON.parse(localStorage.getItem("foodOrders")) || [];
 
         // Generate Short Order ID
         const orderId = generateOrderId(orders);
@@ -206,19 +179,9 @@ document.addEventListener("DOMContentLoaded", function () {
             status: "Pending"
         };
 
-<<<<<<< HEAD
         // Save Order in LocalStorage (so Order History stays saved)
-        let orders = JSON.parse(localStorage.getItem("foodOrders")) || [];
-
-=======
-        // Save Order in Local Storage
->>>>>>> df3ff85 (Order History)
         orders.push(order);
-
-        localStorage.setItem(
-            "foodOrders",
-            JSON.stringify(orders)
-        );
+        localStorage.setItem("foodOrders", JSON.stringify(orders));
 
         // Clear Cart completely from both sessionStorage and localStorage
         sessionStorage.removeItem("foodCart");
