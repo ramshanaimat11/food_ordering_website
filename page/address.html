@@ -13,7 +13,7 @@
                         <strong>${addr.label}</strong>
                         <p>${addr.street}, ${addr.city}</p>
                     </div>
-                    <button class="btn-delete" onclick="deleteAddress(${index})">Delete</button>
+                    <button class="btn-delete" onclick="deleteAddress(${addr.id || index}, ${Boolean(addr.id)})">Delete</button>
                 </div>
             `).join("");
         }
@@ -36,10 +36,29 @@
             renderAddresses();
         }
 
-        function deleteAddress(index) {
-            addresses.splice(index, 1);
-            localStorage.setItem("addresses", JSON.stringify(addresses));
-            renderAddresses();
+        // Database ya localStorage se address delete karein
+        async function deleteAddress(idOrIndex, isDbId) {
+            if (isDbId) {
+                try {
+                    const response = await fetch("../php/delete_address.php", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ id: idOrIndex })
+                    });
+                    const result = await response.json();
+                    if (result.status === "success") {
+                        await loadAddresses();
+                        return;
+                    }
+                    alert(result.message || "Failed to delete address.");
+                } catch (error) {
+                    alert("Server connection failed.");
+                }
+            } else {
+                addresses.splice(idOrIndex, 1);
+                localStorage.setItem("addresses", JSON.stringify(addresses));
+                renderAddresses();
+            }
         }
 
         document.getElementById("addressForm").addEventListener("submit", async function (e) {
