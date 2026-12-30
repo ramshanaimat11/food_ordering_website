@@ -3,38 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile - Flavour Hub</title>
+    <title>My Profile | Flavour Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #f4f6f8;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .profile-card {
-            background: #ffffff;
-            width: 100%;
-            max-width: 440px;
-            padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-        }
-        .profile-header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
         .avatar {
             width: 72px;
             height: 72px;
-            background-color: #e65100;
+            background-color: #ff5722;
             color: #fff;
             font-size: 28px;
             font-weight: bold;
@@ -44,126 +21,84 @@
             align-items: center;
             margin: 0 auto 12px;
         }
-        .profile-header h2 {
-            color: #222;
-            font-size: 22px;
+        .profile-header {
+            text-align: center;
+            margin-bottom: 24px;
         }
         .profile-header p {
-            color: #666;
+            color: #9ca3af;
             font-size: 14px;
             margin-top: 4px;
         }
-        .form-group {
-            margin-bottom: 16px;
-        }
-        .form-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 6px;
-        }
-        .form-group input {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .form-group input:focus {
-            border-color: #e65100;
-        }
-        .btn-submit {
-            width: 100%;
-            padding: 12px;
-            background-color: #e65100;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            margin-top: 6px;
-        }
-        .btn-submit:hover {
-            background-color: #bf360c;
-        }
-        .message {
-            margin-top: 14px;
-            padding: 10px;
-            border-radius: 6px;
-            font-size: 14px;
-            text-align: center;
-            display: none;
-        }
-        .message.success {
-            background-color: #e8f5e9;
-            color: #2e7d32;
-            display: block;
-        }
-        .message.error {
-            background-color: #ffebee;
-            color: #c62828;
-            display: block;
-        }
-        .nav-links {
+        .profile-links {
             display: flex;
             justify-content: space-between;
             margin-top: 20px;
             padding-top: 16px;
-            border-top: 1px solid #eee;
+            border-top: 1px solid #334155;
             font-size: 14px;
         }
-        .nav-links a {
-            color: #e65100;
+        .profile-links a {
+            color: #ff5722;
             text-decoration: none;
             font-weight: 600;
         }
-        .nav-links a:hover {
+        .profile-links a:hover {
             text-decoration: underline;
         }
-        .nav-links a.logout {
-            color: #c62828;
+        .profile-links a.logout {
+            color: #ef4444;
         }
     </style>
 </head>
 <body>
 
-    <div class="profile-card">
-        <div class="profile-header">
-            <div class="avatar" id="userAvatar">U</div>
-            <h2 id="displayName">Guest User</h2>
-            <p id="displayEmail">Please enter your details below</p>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="brand">
+                <i class="fas fa-fire-flame-curved"></i> Flavour <span>Hub</span>
+            </a>
+            <nav class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="cart.html">Cart</a>
+            </nav>
         </div>
+    </header>
 
-        <form id="profileForm">
-            <div class="form-group">
-                <label for="full_name">Full Name</label>
-                <input type="text" id="full_name" name="full_name" placeholder="Enter your full name" required>
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <div class="profile-header">
+                <div class="avatar" id="userAvatar">U</div>
+                <h2 id="displayName">Guest User</h2>
+                <p id="displayEmail">Please enter your details below</p>
             </div>
 
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <button type="submit" class="primary-btn full-width" id="saveBtn">Update Profile</button>
+            </form>
+
+            <div id="responseMessage" style="margin-top: 14px; text-align: center; font-size: 14px;"></div>
+
+            <div class="profile-links">
+                <a href="home.html">Back to Home</a>
+                <a href="address.html">Manage Addresses</a>
+                <a href="logout.html" class="logout" id="logoutLink">Logout</a>
             </div>
-
-            <button type="submit" class="btn-submit" id="saveBtn">Update Profile</button>
-        </form>
-
-        <div id="responseMessage" class="message"></div>
-
-        <div class="nav-links">
-            <a href="home.html">Back to Home</a>
-            <a href="address.html">Manage Addresses</a>
-            <a href="logout.html" class="logout" id="logoutLink">Logout</a>
         </div>
-    </div>
+    </main>
 
     <script>
-        // Load saved user from localStorage
         let savedUser = JSON.parse(localStorage.getItem("user") || "null");
 
         function updateProfileHeader(name, email) {
@@ -189,18 +124,17 @@
             const newEmail = document.getElementById("email").value.trim();
 
             if (!newName) {
-                msgBox.className = "message error";
+                msgBox.style.color = "#ef4444";
                 msgBox.textContent = "Full name cannot be empty.";
                 return;
             }
 
             if (!newEmail) {
-                msgBox.className = "message error";
+                msgBox.style.color = "#ef4444";
                 msgBox.textContent = "Please enter a valid email address.";
                 return;
             }
 
-            // Save locally in browser (works on Vercel without PHP/MySQL)
             savedUser = {
                 ...savedUser,
                 full_name: newName,
@@ -211,11 +145,10 @@
 
             updateProfileHeader(newName, newEmail);
 
-            msgBox.className = "message success";
+            msgBox.style.color = "#22c55e";
             msgBox.textContent = "Profile updated successfully!";
         });
 
-        // Clear user on Logout click
         document.getElementById("logoutLink").addEventListener("click", function () {
             localStorage.removeItem("user");
         });
