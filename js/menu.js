@@ -1,6 +1,96 @@
-// Menu Page JavaScript - Connected with MySQL & PHP Backend
+// Menu Page JavaScript - Static Mode for Vercel (No PHP/MySQL Needed)
 
-let menuItems = [];
+let menuItems = [
+    {
+        id: 1,
+        name: "Double Smash Cheeseburger",
+        category: "Burger",
+        price: 850,
+        rating: 4.9,
+        prepTime: "15-20 min",
+        badge: "Bestseller",
+        description: "Two juicy smashed beef patties, melted cheddar cheese, caramelized onions, pickles, and signature sauce on a toasted brioche bun.",
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+    },
+    {
+        id: 2,
+        name: "Crispy Zinger Crunch Burger",
+        category: "Burger",
+        price: 720,
+        rating: 4.8,
+        prepTime: "15 min",
+        badge: "Spicy",
+        description: "Golden crispy chicken fillet topped with lettuce, jalapeños, and smoky chipotle mayo.",
+        image: "https://images.unsplash.com/photo-1615557960916-5f4791effe9d?w=600"
+    },
+    {
+        id: 3,
+        name: "Wood-Fired Pepperoni Pizza",
+        category: "Pizza",
+        price: 1650,
+        rating: 4.9,
+        prepTime: "20-25 min",
+        badge: "Hot & Fresh",
+        description: "Hand-tossed sourdough crust, rich tomato basil sauce, bubbling mozzarella, and crispy beef pepperoni.",
+        image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600"
+    },
+    {
+        id: 4,
+        name: "Margherita Classico Pizza",
+        category: "Pizza",
+        price: 1350,
+        rating: 4.7,
+        prepTime: "20 min",
+        badge: "Vegetarian",
+        description: "Classic Italian pizza with San Marzano tomatoes, fresh mozzarella pearls, basil leaves, and olive oil.",
+        image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600"
+    },
+    {
+        id: 5,
+        name: "Salmon Sushi Platter (8 pcs)",
+        category: "Asian",
+        price: 1950,
+        rating: 4.9,
+        prepTime: "15 min",
+        badge: "Chef Special",
+        description: "Fresh Atlantic salmon nigiri and avocado maki rolls served with pickled ginger, wasabi, and soy sauce.",
+        image: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600"
+    },
+    {
+        id: 6,
+        name: "Spicy Ramen Noodles Bowl",
+        category: "Asian",
+        price: 1100,
+        rating: 4.8,
+        prepTime: "15-20 min",
+        badge: "Popular",
+        description: "Rich miso broth with springy ramen noodles, soft-boiled egg, sweet corn, scallions, and chili oil.",
+        image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600"
+    },
+    {
+        id: 7,
+        name: "Grilled Chicken Quinoa Bowl",
+        category: "Healthy",
+        price: 980,
+        rating: 4.7,
+        prepTime: "12-15 min",
+        badge: "High Protein",
+        description: "Herb-grilled chicken breast, fluffy quinoa, avocado, cherry tomatoes, cucumber, and lemon tahini dressing.",
+        image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
+    },
+    {
+        id: 8,
+        name: "Chocolate Lava Cake & Sundae",
+        category: "Desserts",
+        price: 650,
+        rating: 4.9,
+        prepTime: "10 min",
+        badge: "Sweet Treat",
+        description: "Warm gooey dark chocolate cake served with a scoop of vanilla bean ice cream and fudge drizzle.",
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600"
+    }
+];
+
 let cart = JSON.parse(sessionStorage.getItem("foodCart")) || [];
 let currentCategory = "All";
 let currentSort = "popular";
@@ -8,32 +98,11 @@ let searchQuery = "";
 let selectedDish = null;
 
 document.addEventListener("DOMContentLoaded", () => {
-    fetchMenuFromDatabase();
+    renderMenu();
     setupEventListeners();
     updateCartUI();
     renderRecentSearches();
 });
-
-// Fetch Menu from PHP/MySQL API
-async function fetchMenuFromDatabase() {
-    const foodGrid = document.getElementById("foodGrid");
-    foodGrid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 30px;">Loading fresh menu...</p>`;
-
-    try {
-        const response = await fetch("../php/get_menu.php");
-        const data = await response.json();
-
-        if (data.status === "success" && data.items.length > 0) {
-            menuItems = data.items;
-            renderMenu();
-        } else {
-            foodGrid.innerHTML = `<p style="grid-column: 1/-1; text-align:center;">No menu items found in database.</p>`;
-        }
-    } catch (error) {
-        console.error("Error fetching menu:", error);
-        foodGrid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:red;">Failed to connect to database. Make sure XAMPP Apache & MySQL are running.</p>`;
-    }
-}
 
 function formatPrice(amount) {
     return "Rs. " + Math.round(Number(amount)).toLocaleString();
@@ -292,44 +361,12 @@ function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 2500);
-}// --- Week 1 Day 3: Clean Empty & Error State Handler ---
-function renderMenuStatusMessage(container, title, subtitle, showRetry = false) {
-  if (!container) return;
-  container.innerHTML = `
-    <div class="menu-status-box" style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; background: #fff8f3; border: 1px dashed #ff6b35; border-radius: 12px; margin: 1rem 0;">
-      <h3 style="margin-bottom: 0.4rem; color: #222;">${title}</h3>
-      <p style="color: #666; margin-bottom: ${showRetry ? '1rem' : '0'};">${subtitle}</p>
-      ${showRetry ? `<button onclick="location.reload()" style="padding: 8px 18px; border: none; border-radius: 20px; background: #ff6b35; color: #fff; font-weight: 600; cursor: pointer;">Retry Loading Menu</button>` : ''}
-    </div>
-  `;
-}// --- Week 2 Day 1: Debounced API Search & Category Fetcher ---
-function debounceMenuSearch(fn, delay = 300) {
-  let timer;
-  return (...args) => {
-    clearTimeout(timer);
-    timer = setTimeout(() => fn(...args), delay);
-  };
 }
+```[cite: 7]
 
-async function fetchFilteredMenu(category = "All", search = "") {
-  const params = new URLSearchParams();
-  if (category && category.toLowerCase() !== "all") {
-    params.append("category", category);
-  }
-  if (search && search.trim() !== "") {
-    params.append("search", search.trim());
-  }
-
-  const queryString = params.toString();
-  const url = `../php/get_menu.php${queryString ? `?${queryString}` : ""}`;
-
-  try {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`HTTP error ${response.status}`);
-    const data = await response.json();
-    return data.status === "success" ? data.items : [];
-  } catch (error) {
-    console.error("Failed to fetch filtered menu:", error);
-    return null;
-  }
-}
+### Ab bas yeh 2 steps karein:
+1. **`js/menu.js`** ko save (`Ctrl + S`) karke GitHub par push kar dein:
+   ```bash
+   git add js/menu.js
+   git commit -m "Use static menu items in menu.js for Vercel"
+   git push
