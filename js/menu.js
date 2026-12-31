@@ -1,6 +1,6 @@
 // =========================================
 // FLAVOUR HUB - COMPLETE MENU.JS (22 ITEMS)
-// Fixed: menuSearchInput (no conflict with search.js)
+// Exact IDs matched with menu.html + menuSearchInput fix
 // =========================================
 
 const menuItems = [
@@ -265,12 +265,12 @@ let currentCategory = "All";
 let currentSort = "popular";
 let searchQuery = "";
 
-const menuGrid = document.getElementById("menuGrid") || document.querySelector(".menu-grid");
-const itemCountEl = document.getElementById("itemCount");
-const categoryTitleEl = document.getElementById("categoryTitle");
+const menuGrid = document.getElementById("foodGrid") || document.querySelector(".food-grid");
+const itemCountEl = document.getElementById("itemCountText");
+const categoryTitleEl = document.getElementById("menuHeading");
 const categoryPills = document.querySelectorAll(".cat-pill");
 const sortSelect = document.getElementById("sortSelect");
-const menuSearchInput = document.querySelector("header input[type='text'], header input[type='search'], #searchInput");
+const menuSearchInput = document.getElementById("searchInput");
 
 function renderMenu() {
   if (!menuGrid) return;
@@ -296,7 +296,7 @@ function renderMenu() {
   }
 
   menuGrid.innerHTML = filtered.map(item => `
-    <div class="menu-card">
+    <div class="food-card menu-card">
       <div class="card-img">
         <span class="badge">${item.badge}</span>
         <img src="${item.image}" alt="${item.name}" loading="lazy">
@@ -330,12 +330,19 @@ function addToCart(id) {
   }
   localStorage.setItem("flavourHubCart", JSON.stringify(cart));
   updateCartBadge();
+
+  const toast = document.getElementById("toast");
+  if (toast) {
+    toast.textContent = `${item.name} added to cart!`;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2000);
+  }
 }
 
 function updateCartBadge() {
   const cart = JSON.parse(localStorage.getItem("flavourHubCart")) || [];
   const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-  const badge = document.querySelector(".cart-count, #cartCount");
+  const badge = document.getElementById("navCartCount") || document.querySelector(".badge");
   if (badge) badge.textContent = totalQty;
 }
 
@@ -360,7 +367,7 @@ if (sortSelect) {
   });
 }
 
-// Search Event (Renamed to menuSearchInput)
+// Search Event (Renamed to menuSearchInput to avoid conflict with search.js)
 if (menuSearchInput) {
   menuSearchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value.trim().toLowerCase();
