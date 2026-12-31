@@ -47,7 +47,7 @@ const menuItems = [
     time: "15-20 min",
     badge: "HOT",
     desc: "Crunchy fried chicken fillet loaded with fiery jalapenos, pepper jack cheese, and garlic mayo.",
-image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600"
+    image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600"
   },
   {
     id: 5,
