@@ -1,5 +1,6 @@
 // =========================================
 // FLAVOUR HUB - COMPLETE MENU.JS (22 ITEMS)
+// Fixed: menuSearchInput (no conflict with search.js)
 // =========================================
 
 const menuItems = [
@@ -269,7 +270,7 @@ const itemCountEl = document.getElementById("itemCount");
 const categoryTitleEl = document.getElementById("categoryTitle");
 const categoryPills = document.querySelectorAll(".cat-pill");
 const sortSelect = document.getElementById("sortSelect");
-const searchInput = document.querySelector("header input[type='text'], header input[type='search'], #searchInput");
+const menuSearchInput = document.querySelector("header input[type='text'], header input[type='search'], #searchInput");
 
 function renderMenu() {
   if (!menuGrid) return;
@@ -359,9 +360,9 @@ if (sortSelect) {
   });
 }
 
-// Search Event
-if (searchInput) {
-  searchInput.addEventListener("input", (e) => {
+// Search Event (Renamed to menuSearchInput)
+if (menuSearchInput) {
+  menuSearchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value.trim().toLowerCase();
     renderMenu();
   });
