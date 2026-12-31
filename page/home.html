@@ -353,7 +353,14 @@
         <p>© 2026 Flavour Hub. All Rights Reserved.</p>
 
     </footer>
-
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cart = JSON.parse(localStorage.getItem("flavourHubCart")) || [];
+    const totalQty = cart.reduce((sum, i) => sum + (i.qty || 1), 0);
+    const badge = document.getElementById("navCartCount") || document.querySelector(".cart-trigger-btn .badge, .badge");
+    if (badge) badge.textContent = totalQty;
+  });
+</script>
 
     <script src="../js/home.js"></script>
 
