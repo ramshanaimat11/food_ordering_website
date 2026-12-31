@@ -463,3 +463,39 @@
   color: #ffffff;
   box-shadow: 0 3px 8px rgba(255, 107, 53, 0.35);
 }
+/* Fix all menu card image heights to be perfectly equal */
+.food-card .card-img,
+.menu-card .card-img {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.food-card .card-img img,
+.menu-card .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Make all cards equal height in a row */
+.food-card,
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.food-card .card-body,
+.menu-card .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.food-card .card-footer,
+.menu-card .card-footer {
+    margin-top: auto;
+}
