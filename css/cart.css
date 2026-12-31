@@ -211,3 +211,16 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
   transition: transform 0.2s ease;
 }
+/* Fix oversized images on cart.html and cart drawer */
+.cart-item img,
+.cart-card img,
+.cart-row img,
+.cart-table img,
+.drawer-item-row img {
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+    display: block;
+}
