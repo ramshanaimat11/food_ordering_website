@@ -159,5 +159,157 @@
 
     <script src="../js/menu.js"></script>
     <script src="../js/search.js"></script>
+    <!-- AI Nutrition Tip Modal & Script -->
+<style>
+  .ai-tip-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    background: linear-gradient(135deg, #ff6b35, #ff9f1c);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .ai-tip-btn:hover { transform: scale(1.02); opacity: 0.92; }
+
+  #aiModalOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #aiModalBox {
+    background: #1a1a1a;
+    border: 1px solid #ff6b35;
+    border-radius: 16px;
+    max-width: 380px;
+    width: 100%;
+    padding: 22px;
+    color: #fff;
+    font-family: inherit;
+    box-shadow: 0 12px 35px rgba(255, 107, 53, 0.25);
+  }
+  .ai-badge {
+    display: inline-block;
+    background: rgba(255, 107, 53, 0.15);
+    color: #ff9f1c;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .ai-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .ai-stat-box {
+    background: #252525;
+    padding: 10px 6px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .ai-stat-box strong { display: block; color: #ff9f1c; font-size: 15px; }
+  .ai-stat-box span { font-size: 11px; color: #bbb; }
+  .ai-swap-box {
+    background: #222e22;
+    border-left: 3px solid #4caf50;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #d7f5d7;
+    margin-bottom: 14px;
+  }
+  #aiCloseBtn {
+    width: 100%;
+    padding: 9px;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+</style>
+
+<div id="aiModalOverlay">
+  <div id="aiModalBox">
+    <span class="ai-badge">🤖 Flavour Hub AI Nutritionist</span>
+    <h3 id="aiDishTitle" style="margin:0 0 6px;font-size:18px;">Dish Name</h3>
+    <div class="ai-stats">
+      <div class="ai-stat-box"><strong id="aiCal">0</strong><span>Calories</span></div>
+      <div class="ai-stat-box"><strong id="aiPro">0g</strong><span>Protein</span></div>
+      <div class="ai-stat-box"><strong id="aiCarb">0g</strong><span>Carbs</span></div>
+    </div>
+    <div class="ai-swap-box" id="aiAdvice">Loading AI tip...</div>
+    <button id="aiCloseBtn">Close</button>
+  </div>
+</div>
+
+<script>
+  const aiNutritionDB = {
+    'burger':   { cal: '580 kcal', pro: '28g', carb: '44g', tip: 'High energy meal! Lighter option chahiye? Try our Quinoa Chicken Bowl (390 kcal).' },
+    'pizza':    { cal: '690 kcal', pro: '26g', carb: '78g', tip: 'Per 2-3 slices. Balance ke liye saath mein Fresh Mint Margarita ya salad lein!' },
+    'sushi':    { cal: '320 kcal', pro: '18g', carb: '42g', tip: 'Light aur nutrient-rich choice! Healthy fats aur lean protein ke liye best hai.' },
+    'chowmein': { cal: '480 kcal', pro: '22g', carb: '60g', tip: 'Balanced Asian meal! Extra protein ke liye Grilled Salmon Poke Bowl try karein.' },
+    'ramen':    { cal: '520 kcal', pro: '24g', carb: '62g', tip: 'Warm & comforting! Extra greens ke saath pair karein.' },
+    'bowl':     { cal: '390 kcal', pro: '32g', carb: '36g', tip: 'AI Top Pick! Low calorie, high protein aur gym/diet ke liye perfect meal hai.' },
+    'cake':     { cal: '410 kcal', pro: '6g',  carb: '48g', tip: 'Sweet treat! Share kar ke khayein ya meal ke baad light walk zaroor karein.' },
+    'margarita':{ cal: '110 kcal', pro: '0g',  carb: '26g', tip: 'Refreshing & low calorie drink — heavy meals ke baad digestion mein madadgar!' },
+    'macchiato':{ cal: '190 kcal', pro: '6g',  carb: '28g', tip: 'Quick energy boost! Sugar kam rakhne ke liye caramel drizzle light mangwayein.' }
+  };
+
+  function getAiData(dishName) {
+    const lower = dishName.toLowerCase();
+    for (const key in aiNutritionDB) {
+      if (lower.includes(key)) return aiNutritionDB[key];
+    }
+    return { cal: '450 kcal', pro: '20g', carb: '50g', tip: 'Balanced portion! Healthy swap ke liye hamare Healthy Bowls section ko explore karein.' };
+  }
+
+  function showAiTip(dishName) {
+    const data = getAiData(dishName);
+    document.getElementById('aiDishTitle').textContent = dishName;
+    document.getElementById('aiCal').textContent = data.cal;
+    document.getElementById('aiPro').textContent = data.pro;
+    document.getElementById('aiCarb').textContent = data.carb;
+    document.getElementById('aiAdvice').textContent = '💡 AI Tip: ' + data.tip;
+    document.getElementById('aiModalOverlay').style.display = 'flex';
+  }
+
+  document.getElementById('aiCloseBtn').onclick = () => {
+    document.getElementById('aiModalOverlay').style.display = 'none';
+  };
+  document.getElementById('aiModalOverlay').onclick = (e) => {
+    if (e.target.id === 'aiModalOverlay') e.target.style.display = 'none';
+  };
+
+  function attachAiButtons() {
+    document.querySelectorAll('.food-card, .menu-card').forEach(card => {
+      if (card.querySelector('.ai-tip-btn')) return;
+      const titleEl = card.querySelector('.item-name, h3');
+      const bodyEl = card.querySelector('.card-body') || card;
+      if (!titleEl) return;
+      const btn = document.createElement('button');
+      btn.className = 'ai-tip-btn';
+      btn.textContent = '🤖 AI Nutrition Tip';
+      btn.onclick = (e) => { e.stopPropagation(); showAiTip(titleEl.textContent.trim()); };
+      bodyEl.appendChild(btn);
+    });
+  }
+
+  setInterval(attachAiButtons, 500);
+</script>
 </body>
 </html>
