@@ -1,14 +1,31 @@
 /* Hero Banner */
 .hero-banner {
-    background: linear-gradient(120deg, rgba(15,17,21,0.92), rgba(255,87,34,0.22)),
-                url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400') center/cover;
-    padding: 55px 20px;
-    border-bottom: 1px solid var(--border);
+    background-color: #0b0b0c;
+    background-image:
+        linear-gradient(
+            to right,
+            #0b0b0c 0%,
+            #0b0b0c 36%,
+            rgba(11, 11, 12, 0.78) 50%,
+            rgba(11, 11, 12, 0.15) 72%,
+            rgba(11, 11, 12, 0) 100%
+        ),
+        url('https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1600&q=85');
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: 68% auto;
+    min-height: 440px;
+    padding: 60px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
 }
 
+/* Text ko mid se wapis left par logo ki line mein laane ke liye */
 .hero-content {
-    max-width: 1280px;
-    margin: 0 auto;
+    margin: 0 !important;
+    text-align: left !important;
+    max-width: 580px;
 }
 
 .promo-tag {
