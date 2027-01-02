@@ -1,0 +1,215 @@
+/* Floating AI Button */
+.ai-fab-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, #ff5722, #ff8a65);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 87, 34, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 1600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ai-fab-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(255, 87, 34, 0.6);
+}
+
+/* Chat Window */
+.ai-chat-window {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    height: 490px;
+    max-height: 75vh;
+    background: #181b21;
+    border: 1px solid #2d323e;
+    border-radius: 16px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    z-index: 1600;
+}
+
+.ai-chat-window.open {
+    display: flex;
+}
+
+.ai-chat-header {
+    background: #22262f;
+    padding: 14px 16px;
+    border-bottom: 1px solid #2d323e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ai-chat-header h4 {
+    margin: 0;
+    font-size: 15px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-chat-header span {
+    font-size: 11px;
+    color: #10b981;
+    display: block;
+    font-weight: 500;
+}
+
+.ai-close-btn {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.ai-close-btn:hover {
+    color: #fff;
+}
+
+/* Messages Area */
+.ai-chat-messages {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ai-msg {
+    max-width: 86%;
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.ai-msg.bot {
+    background: #22262f;
+    color: #e5e7eb;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.ai-msg.user {
+    background: #ff5722;
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+/* Demo / Suggested Prompt Chips */
+.ai-demo-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.ai-chip {
+    background: rgba(255, 87, 34, 0.14);
+    border: 1px solid rgba(255, 87, 34, 0.45);
+    color: #ffab91;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ai-chip:hover {
+    background: #ff5722;
+    color: #fff;
+}
+
+/* Quick Add Recommendation Card inside Chat */
+.ai-rec-card {
+    background: #14171c;
+    border: 1px solid #2d323e;
+    border-radius: 10px;
+    padding: 9px 10px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-rec-info strong {
+    display: block;
+    font-size: 12.5px;
+    color: #fff;
+}
+
+.ai-rec-info small {
+    color: #ff8a65;
+    font-size: 11.5px;
+}
+
+.ai-rec-btn {
+    background: #ff5722;
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ai-rec-btn:hover {
+    background: #e64a19;
+}
+
+/* Input Area */
+.ai-chat-input-bar {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #2d323e;
+    background: #181b21;
+}
+
+.ai-chat-input-bar input {
+    flex: 1;
+    background: #22262f;
+    border: 1px solid #2d323e;
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+}
+
+.ai-chat-input-bar input:focus {
+    border-color: #ff5722;
+}
+
+.ai-send-btn {
+    background: #ff5722;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 14px;
+    cursor: pointer;
+    font-size: 14px;
+}
